@@ -1,4 +1,5 @@
 import React from 'react'
+import './App.css'
 import { route } from './app.routes.jsx'
 import { RouterProvider } from 'react-router'
 

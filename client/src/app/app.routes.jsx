@@ -1,8 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
+import Register from "../feature/auth/pages/Register";
 
 export const route = createBrowserRouter([
     {
         path : "/",
         element : <h1>Hello from routes</h1>
+    },
+    {
+        path : "/register",
+        element : <Register />
     }
 ])
