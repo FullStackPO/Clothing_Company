@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useAuth } from "../hooks/useAuth";
 
 const Register = () => {
+
   const [formData, setFormData] = useState({
     fullname: "",
     email: "",
@@ -8,6 +10,8 @@ const Register = () => {
     password: "",
     isSeller: false,
   });
+
+  const { handleRegister } = useAuth()
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -20,12 +24,19 @@ const Register = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
 
     console.log("Register Data:", formData);
 
-    // Connect your registration API here
+    await handleRegister({
+        email : formData.email,
+        fullname : formData.fullname,
+        contact : formData.contact,
+        password : formData.password,
+        isSeller : formData.isSeller
+    })
+
   };
 
   return (
