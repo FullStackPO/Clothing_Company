@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import Register from "../feature/auth/pages/Register";
+import Login from "../feature/auth/pages/Login";
 
 export const route = createBrowserRouter([
     {
@@ -9,5 +10,9 @@ export const route = createBrowserRouter([
     {
         path : "/register",
         element : <Register />
+    },
+    {
+        path : "/login",
+        element : <Login />
     }
 ])

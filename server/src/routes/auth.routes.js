@@ -6,6 +6,6 @@ const router = Router()
 
 router.post("/register", registerValidation, registerUserController)
 
-router.get("/login", loginValidation, loginUserController)
+router.post("/login", loginValidation, loginUserController)
 
 export default router
