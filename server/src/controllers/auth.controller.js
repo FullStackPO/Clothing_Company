@@ -15,7 +15,6 @@ const sendTokenResponse = async(user, res, message) => {
             id : user._id,
             email : user.email,
             contact : user.contact,
-            password : user.password,
             fullname : user.fullname,
             role : user.role
         }
@@ -53,4 +52,38 @@ export const registerUserController = async(req, res) => {
 
     }
 
+}
+
+export const loginUserController = async(req, res) => {
+   
+    const { email, password } = req.body
+
+    try {
+        
+        const user = await userModel.findOne({email})
+
+        if(!user){
+            return res.status(400).json({
+                message : "User is not registered."
+            })
+        }
+
+        const isMatch = await user.comparePassword(password)
+
+        if(!isMatch){
+            return res.status(400).json({
+                message: "Password incorrect"
+            })
+        }
+
+        await sendTokenResponse(user, res, "User Login Successfully.")
+
+    } catch (error) {
+
+        const err = error
+
+        return res.status(400).json({
+            message : err.message
+        })  
+    }
 }

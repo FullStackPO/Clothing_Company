@@ -1,9 +1,11 @@
 import { Router } from "express"
-import { registerValidation } from "../validator/auth.validator.js"
-import { registerUserController } from "../controllers/auth.controller.js"
+import { registerValidation, loginValidation } from "../validator/auth.validator.js"
+import { loginUserController, registerUserController } from "../controllers/auth.controller.js"
 
 const router = Router()
 
 router.post("/register", registerValidation, registerUserController)
+
+router.get("/login", loginValidation, loginUserController)
 
 export default router

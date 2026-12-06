@@ -1,6 +1,5 @@
 import { body, validationResult } from "express-validator"
 
-
 const validationRequest = ( req, res, next ) => {
 
     const error = validationResult(req)
@@ -10,7 +9,6 @@ const validationRequest = ( req, res, next ) => {
     }
 
     next();
-
 }
 
 export const registerValidation = [
@@ -30,5 +28,15 @@ export const registerValidation = [
     body("isSeller").isBoolean().withMessage("isSeller must be boolean value"),
 
     validationRequest
+]
 
+export const loginValidation = [
+
+    body("email").notEmpty().withMessage("Email is required")
+    .isEmail().withMessage("Invalid format"),
+
+    body("password").notEmpty().withMessage("Password is required")
+    .isLength({min : 6}).withMessage("Min length of password must be 6"),
+
+    validationRequest
 ]
