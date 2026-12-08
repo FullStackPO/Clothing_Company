@@ -21,10 +21,7 @@ const Login = () => {
     };
 
     const handleSubmit = async(e) => {
-
     e.preventDefault();
-
-    console.log("Login Data:", formData);
     
     await handleLogin({
         email : formData.email,

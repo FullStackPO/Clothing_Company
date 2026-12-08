@@ -27,8 +27,6 @@ const Register = () => {
   const handleSubmit = async(e) => {
     e.preventDefault();
 
-    console.log("Register Data:", formData);
-
     await handleRegister({
         email : formData.email,
         fullname : formData.fullname,
