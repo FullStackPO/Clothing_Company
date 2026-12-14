@@ -5,8 +5,7 @@ const requiredEnv = [
     "MONGO_URI",
     "JWT_SECRET",
     "GOOGLE_CLIENT_ID",
-    "GOOGLE_CLIENT_SECRET",
-    "GOOGLE_REDIRECT_URL"
+    "GOOGLE_CLIENT_SECRET"
 ];
 
 const missingEnv = requiredEnv.filter(
@@ -24,7 +23,6 @@ const config = {
     JWT_SECRET: process.env.JWT_SECRET,
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
-    GOOGLE_REDIRECT_URL: process.env.GOOGLE_REDIRECT_URL
 };
 
 export default config;
