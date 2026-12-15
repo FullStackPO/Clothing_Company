@@ -17,8 +17,9 @@ const userScehma = new mongoose.Schema({
     },
     password : {
         type : String,
-        required : [true, "password is required"],
-        trim : true
+        required : function(){
+            return !this.googleId
+        }
     },
     fullname : {
         type : String,
@@ -29,6 +30,9 @@ const userScehma = new mongoose.Schema({
         type : String,
         enum : ["buyer","seller"],
         default : "buyer"
+    },
+    googleId : {
+        type : String
     }
 
 }, { timestamps : true })
