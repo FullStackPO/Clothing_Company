@@ -11,8 +11,7 @@ const userScehma = new mongoose.Schema({
     },
     contact : {
         type : String,
-        required : [true, "Contact is required"],
-        unique : true,
+        required :false,
         trim : true
     },
     password : {

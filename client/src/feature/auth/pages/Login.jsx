@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
+import ContinueWithGoogle from "../components/ContinueWithGoogle";
+import { useNavigate } from "react-router";
 
 const Login = () => {
+
+    const navigate = useNavigate()
 
     const [formData, setFormData] = useState({
         email: "",
@@ -27,6 +31,9 @@ const Login = () => {
         email : formData.email,
         password : formData.password
     })
+
+    await navigate("/")
+
     }
 
   return (
@@ -251,13 +258,15 @@ const Login = () => {
                 type="submit"
                 className="w-full flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#f5d778] via-[#e8b936] to-[#c58b17] py-4 text-sm font-bold text-black shadow-lg shadow-yellow-900/20 transition hover:-translate-y-0.5 hover:shadow-yellow-700/20 active:translate-y-0"
               >
-                Sign In
+                Login
 
                 <span className="text-xl">
                   →
                 </span>
 
               </button>
+
+              <ContinueWithGoogle />
 
             </form>
 

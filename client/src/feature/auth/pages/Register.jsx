@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
+import ContinueWithGoogle from "../components/ContinueWithGoogle";
+import { useNavigate } from 'react-router'
 
 const Register = () => {
+
+  const navigate = useNavigate()
 
   const [formData, setFormData] = useState({
     fullname: "",
@@ -34,6 +38,8 @@ const Register = () => {
         password : formData.password,
         isSeller : formData.isSeller
     })
+
+    await navigate("/")
 
   };
 
@@ -320,7 +326,7 @@ const Register = () => {
                 <span className="text-xl">→</span>
               </button>
 
-              <a href="/api/auth/google">Continue with google</a>
+              <ContinueWithGoogle />
 
             </form>
 
