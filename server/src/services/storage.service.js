@@ -1,5 +1,5 @@
 import ImageKit from '@imagekit/nodejs'
-import config from '../configs/config'
+import config from '../configs/config.js'
 
 const client = new ImageKit({
     privateKey : config.IMAGEKIT_KEY

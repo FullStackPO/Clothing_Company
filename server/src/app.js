@@ -6,6 +6,7 @@ import passport from 'passport'
 import { Strategy as GoogleStrategy } from "passport-google-oauth20"
 import config from "./configs/config.js"
 import productRouter from "./routes/product.routes.js"
+import { authenticateSeller } from "./middlewares/auth.middleware.js"
 
 const app = express()
 
