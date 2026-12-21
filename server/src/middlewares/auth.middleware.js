@@ -1,10 +1,10 @@
 import jwt from "jsonwebtoken";
 import config from "../configs/config.js";
-import productModel from "../models/product.model.js";
+import userModel from "../models/users.model.js";
 
 export const authenticateSeller = async( req, res, next ) => {
 
-    const token = req.cookies.token
+    const token = req.cookies?.token
 
     if(!token){
         return res.status(401).json({ message : 'Token is not verified.' })
@@ -14,13 +14,13 @@ export const authenticateSeller = async( req, res, next ) => {
         
         const decoded = jwt.verify(token, config.JWT_SECRET)
 
-        const user = await productModel.findById(decoded.id)
+        const user = await userModel.findById(decoded.id)
 
         if(!user){
             return res.status(401).json({ message : 'unauthorised' })
         }
 
-        if(user !== 'seller'){
+        if(user?.role !== 'seller'){
             return res.status(403).json({ message : 'forbidden' })
         }
 

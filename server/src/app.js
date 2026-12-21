@@ -7,11 +7,13 @@ import { Strategy as GoogleStrategy } from "passport-google-oauth20"
 import config from "./configs/config.js"
 import productRouter from "./routes/product.routes.js"
 import { authenticateSeller } from "./middlewares/auth.middleware.js"
+import cookieParser from 'cookie-parser'
 
 const app = express()
 
 app.use(express.json())
 app.use(morgan('dev'))
+app.use(cookieParser())
 app.use(cors({
     origin : 'http://localhost:5173',
     methods: ["GET", "POST", "PUT", "DELETE"],

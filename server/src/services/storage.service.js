@@ -5,7 +5,7 @@ const client = new ImageKit({
     privateKey : config.IMAGEKIT_KEY
 })
 
-export const uploadFile = async(buffer, filename, folder="clothing_company") => {
+export const uploadFile = async(buffer, fileName, folder="clothing_company") => {
 
     const result = await client.files.upload({
         file : await ImageKit.toFile(buffer),

@@ -30,16 +30,21 @@ const productSchema = new mongoose.Schema({
         }
     },
 
-    images : {
-        url : {
-            type : String,
-            required : true
-        }
+    images: {
+        type: [
+            {
+                url: {
+                    type: String,
+                    required: true
+                }
+            }
+        ],
+        default: []
     }
 
 }, { timestamps : true })
 
-const productModel = mongoose.model("product", productSchema)
+const productModel = mongoose.model('product', productSchema)
 
 export default productModel
 

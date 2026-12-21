@@ -7,21 +7,15 @@ export const createProductController = async( req, res) => {
 
     const seller = req.user
 
-    const images = await Promise.all(req.files.map( async(file) => {
-        return await uploadFile({
-            buffer : file.buffer,
-            filename : file.filename
-        })
+    const images = await Promise.all(req.files.map(async (file) => {
+        return await uploadFile(file.buffer, file.originalname)
     }))
 
     const product = await productModel.create({
         title, 
         description, 
         seller : seller._id,
-        price : {
-            amount : priceAmount,
-            currency : priceCurrency
-        },
+        price : {amount : priceAmount, currency : priceCurrency || "INR" },
         images
     })
 

@@ -1,28 +1,28 @@
-import { body, validationResult } from 'express-validator'
+import { body, validationResult } from "express-validator";
 
-const validationRequest = ( req, res, next ) => {
+const validationRequest = (req, res, next) => {
 
     const error = validationResult(req)
 
-    if(!error.notEmpty()){
+    if(!error.isEmpty()){
         return res.status(400).json({
             errors : error.array()
         })
     }
 
-    next()
+    next();
+
 }
 
-export const productValidation = [
+export const createProductValidator = [
 
     body("title").notEmpty().withMessage("Title is required"),
 
-    body("description").notEmpty().withMessage("description is required"),
+    body("description").notEmpty().withMessage("Description is required"),
 
-    body("priceAmount").isNumeric().withMessage("amount must be numeric")
-    .notEmpty().withMessage("price amount is required"),
+    body("priceAmount").isNumeric().withMessage("Price amount must be a number"),
 
-    body("priceCurreny").notEmpty().withMessage("currency is required"),
+    body("priceCurrency").notEmpty().withMessage("Price currency is required"),
 
     validationRequest
 ]
