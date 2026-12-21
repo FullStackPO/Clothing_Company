@@ -2,7 +2,7 @@ import { Router } from "express"
 import { authenticateSeller } from "../middlewares/auth.middleware.js"
 import multer from "multer"
 import { createProductValidator } from "../validator/product.validator.js"
-import { createProductController } from "../controllers/product.controller.js"
+import { createProductController, getProductController } from "../controllers/product.controller.js"
 
 const upload = multer({
     storage : multer.memoryStorage(),
@@ -14,5 +14,7 @@ const upload = multer({
 const productRouter = Router()
 
 productRouter.post("/", authenticateSeller, upload.array('images', 7), createProductValidator, createProductController)
+
+productRouter.get("/seller", authenticateSeller, getProductController)
 
 export default productRouter

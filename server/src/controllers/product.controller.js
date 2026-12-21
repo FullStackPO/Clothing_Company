@@ -1,7 +1,7 @@
 import productModel from "../models/product.model.js";
 import { uploadFile } from "../services/storage.service.js";
 
-export const createProductController = async( req, res) => {
+export const createProductController = async( req, res ) => {
 
     const { title, description, priceAmount, priceCurrency } = req.body
 
@@ -22,6 +22,26 @@ export const createProductController = async( req, res) => {
     return res.status(201).json({
         message : 'product is created',
         product : product
+    })
+
+}
+
+export const getProductController = async( req, res ) => {
+
+    const seller = req.user
+
+    const products = await productModel.find({ seller : seller._id })
+
+    if(!products || products.length === 0){
+        return res.status(200).json({
+            message : "No product is listed."
+        })
+    }
+
+    return res.status(200).json({
+        message : 'fetched products',
+        success : true,
+        products : products
     })
 
 }
