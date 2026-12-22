@@ -1,0 +1,16 @@
+import axios from 'axios'
+
+const productApiInstance = axios.create({
+    baseURL : "/api/product",
+    withCredentials : true
+})
+
+export const createProduct = async(formdata) => {
+    const response = await productApiInstance.post("/", formdata)
+    return response.data
+}
+
+export const getProduct = async() => {
+    const response = await productApiInstance.get("/seller")
+    return response.data
+}
