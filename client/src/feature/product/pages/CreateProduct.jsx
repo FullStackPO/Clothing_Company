@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { useProduct } from "../hook/useProduct";
+import { useNavigate } from "react-router"
 
 const CreateProduct = () => {
 
     const { handleCreateProduct } = useProduct();
+
+    const navigate = useNavigate()
 
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -115,6 +118,7 @@ const CreateProduct = () => {
 
         } finally {
             setLoading(false);
+            await navigate("/")
         }
     };
 
