@@ -118,7 +118,7 @@ const CreateProduct = () => {
 
         } finally {
             setLoading(false);
-            await navigate("/")
+            await navigate("/seller/dashboard")
         }
     };
 
