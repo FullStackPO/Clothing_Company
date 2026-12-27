@@ -32,7 +32,7 @@ export const registerUserController = async(req, res) => {
 
         if(isExistingUser){
             return res.status(409).json({
-                message : "Email or Contact already resgistered."
+                message : "Email already resgistered."
             })
         }
 
@@ -112,4 +112,22 @@ export const googleCallback = async(req, res) => {
     res.cookie("token", token)
 
     res.redirect("http://localhost:5173/")
+}
+
+export const getMecontroller = async(req, res) => {
+
+    const user = req.user
+
+    return res.status(200).json({
+        message : 'fetched successfully',
+        success : true,
+        user : {
+            id : user._id,
+            email : user.email,
+            contact : user.contact,
+            role : user.role,
+            fullname : user.fullname
+        }
+    })
+
 }
