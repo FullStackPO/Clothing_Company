@@ -45,3 +45,15 @@ export const getProductController = async( req, res ) => {
     })
 
 }
+
+export const getAllProductsBuyerController = async(req, res) => {
+
+    const products = await productModel.find()
+
+    return res.status(200).json({
+        message : 'products fetched',
+        success : true,
+        products : products
+    })
+
+}
