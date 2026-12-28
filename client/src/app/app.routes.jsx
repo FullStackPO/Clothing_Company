@@ -3,6 +3,7 @@ import Register from "../feature/auth/pages/Register";
 import Login from "../feature/auth/pages/Login";
 import CreateProduct from "../feature/product/pages/CreateProduct";
 import Dashboard from "../feature/product/pages/Dashboard";
+import Protected from "../feature/auth/components/Protected";
 
 export const route = createBrowserRouter([
     {
@@ -22,7 +23,7 @@ export const route = createBrowserRouter([
         children : [
             {
                 path : '/seller/create-product',
-                element : <CreateProduct />
+                element : <Protected><CreateProduct /></Protected>
             },
             {
                 path : '/seller/dashboard',

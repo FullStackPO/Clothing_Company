@@ -1,15 +1,20 @@
-import React from 'react'
 import './App.css'
+import React from 'react'
 import { route } from './app.routes.jsx'
 import { RouterProvider } from 'react-router'
-import { Provider } from 'react-redux'
-import { store } from './app.store.js'
+import { useAuth } from '../feature/auth/hooks/useAuth.js'
+import { useEffect } from 'react'
 
 const App = () => {
+
+  const { handleGetme } = useAuth()
+
+  useEffect(() => {
+    handleGetme()
+  }, [])
+
   return (
-    <Provider store={store}>
       <RouterProvider router={route} />
-    </Provider>
   )
 }
 
