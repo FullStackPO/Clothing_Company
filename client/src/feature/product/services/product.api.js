@@ -14,3 +14,8 @@ export const getProduct = async() => {
     const response = await productApiInstance.get("/seller")
     return response.data
 }
+
+export const getAllproducts = async() => {
+    const response = await productApiInstance.get("/")
+    return response.data
+}

@@ -4,11 +4,12 @@ import Login from "../feature/auth/pages/Login";
 import CreateProduct from "../feature/product/pages/CreateProduct";
 import Dashboard from "../feature/product/pages/Dashboard";
 import Protected from "../feature/auth/components/Protected";
+import Home from "../feature/product/pages/Home";
 
 export const route = createBrowserRouter([
     {
         path : "/",
-        element : <h1>Hello from routes</h1>
+        element : <Home />
     },
     {
         path : "/register",

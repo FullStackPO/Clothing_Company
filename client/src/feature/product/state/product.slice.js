@@ -4,16 +4,19 @@ const productSlice = createSlice({
     name: "product",
 
     initialState: {
-        products: []
+        products: [],
+        buyerProducts : []
     },
 
     reducers: {
         setProducts: (state, action) => {
             state.products = action.payload || [];
+        },
+        setBuyerProducts: (state, action) => {
+            state.buyerProducts = action.payload || [];
         }
     }
 });
 
-export const { setProducts } = productSlice.actions;
-
+export const { setProducts, setBuyerProducts } = productSlice.actions;
 export default productSlice.reducer;

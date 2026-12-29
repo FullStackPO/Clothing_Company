@@ -1,6 +1,6 @@
-import { createProduct, getProduct } from "../services/product.api";
+import { createProduct, getAllproducts, getProduct } from "../services/product.api";
 import { useDispatch } from "react-redux";
-import { setProducts } from "../state/product.slice";
+import { setBuyerProducts, setProducts } from "../state/product.slice";
 
 export const useProduct = () => {
 
@@ -13,13 +13,15 @@ export const useProduct = () => {
 
     const handlegetProduct = async () => {
         const data = await getProduct();
-
-        console.log("Product response:", data);
-
         dispatch(setProducts(data.products || []));
-
         return data.products || [];
     };
 
-    return { handleCreateProduct, handlegetProduct };
+    const handleBuyerProducts = async() => {
+        const data = await getAllproducts();
+        dispatch(setBuyerProducts(data.products || []))
+        return data.products || [];
+    }
+
+    return { handleCreateProduct, handlegetProduct, handleBuyerProducts };
 };
