@@ -5,11 +5,16 @@ import CreateProduct from "../feature/product/pages/CreateProduct";
 import Dashboard from "../feature/product/pages/Dashboard";
 import Protected from "../feature/auth/components/Protected";
 import Home from "../feature/product/pages/Home";
+import ProductDetails from "../feature/product/pages/ProductDetails";
 
 export const route = createBrowserRouter([
     {
         path : "/",
         element : <Home />
+    },
+    {
+        path : "/product/:productId",
+        element : <ProductDetails />
     },
     {
         path : "/register",
