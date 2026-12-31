@@ -57,3 +57,23 @@ export const getAllProductsBuyerController = async(req, res) => {
     })
 
 }
+
+export const productDetail = async(req, res) => {
+
+    const productId = req.params.id
+
+    if(!productId){
+        return res.status(400).json({
+            message : `Product Id not found`,
+            success : false
+        })
+    }
+
+    const product = await productModel.findById(productId)
+
+    return res.status(200).json({
+        message : `Product found`,
+        success : true,
+        product : product
+    })
+}
