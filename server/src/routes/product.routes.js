@@ -19,6 +19,6 @@ productRouter.get("/seller", authenticateSeller, getProductController)
 
 productRouter.get("/", getAllProductsBuyerController)
 
-productRouter.get("/detail/:id", productDetail)
+productRouter.get("/detail/:productId", productDetail)
 
 export default productRouter

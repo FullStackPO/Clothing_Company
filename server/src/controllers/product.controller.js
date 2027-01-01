@@ -60,7 +60,7 @@ export const getAllProductsBuyerController = async(req, res) => {
 
 export const productDetail = async(req, res) => {
 
-    const productId = req.params.id
+    const { productId } = req.params
 
     if(!productId){
         return res.status(400).json({
