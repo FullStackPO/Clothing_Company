@@ -1,6 +1,6 @@
-import { createProduct, getAllproducts, getProduct } from "../services/product.api";
+import { createProduct, getAllproducts, getProduct, getProductDetail } from "../services/product.api";
 import { useDispatch } from "react-redux";
-import { setBuyerProducts, setProducts } from "../state/product.slice";
+import { setBuyerProducts, setProducts, setProduct } from "../state/product.slice";
 
 export const useProduct = () => {
 
@@ -23,5 +23,20 @@ export const useProduct = () => {
         return data.products || [];
     }
 
-    return { handleCreateProduct, handlegetProduct, handleBuyerProducts };
+    const handleProductDetail = async (productId) => {
+    try {
+        const data = await getProductDetail(productId);
+
+        dispatch(setProduct(data.product));
+
+        return data.product;
+
+    } catch (error) {
+        console.error("Product detail error:", error);
+        dispatch(setProduct(null));
+        throw error;
+    }
+};
+
+    return { handleCreateProduct, handlegetProduct, handleBuyerProducts, handleProductDetail };
 };
